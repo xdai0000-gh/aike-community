@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIKe — AI Literacy for Every Family</title>
+<meta name="description" content="The world's first AI literacy platform built for parents. Join 10,000+ families learning the language of the future.">
+<meta property="og:title" content="AIKe — AI Literacy for Every Family">
+<meta property="og:description" content="The world's first AI literacy platform built for parents. Learn AI, teach your kids, shape the future.">
+<meta property="og:image" content="https://via.placeholder.com/1200x630/000000/ffffff?text=AIKe">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+/* ── RESET & TOKENS ─────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fafafa;
+  --surface:#ffffff;
+  --surface2:#f5f5f7;
+  --surface3:#e8e8ed;
+  --text:#1d1d1f;
+  --text2:#6e6e73;
+  --text3:#aeaeb2;
+  --accent:#0071e3;
+  --accent-h:#0077ed;
+  --green:#34c759;
+  --red:#ff3b30;
+  --orange:#ff9500;
+  --border:rgba(0,0,0,0.08);
+  --border2:rgba(0,0,0,0.14);
+  --r:12px;--rl:18px;--rxl:24px;
+  --nav-h:48px;
+  --shadow:0 2px 20px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#000000;--surface:#1c1c1e;--surface2:#2c2c2e;--surface3:#3a3a3c;
+    --text:#f5f5f7;--text2:#98989d;--text3:#636366;
+    --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+    --shadow:0 2px 20px rgba(0,0,0,0.4);--shadow-lg:0 8px 40px rgba(0,0,0,0.5);
+  }
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* ── TYPOGRAPHY ─────────────────────────────────────── */
+.t-display{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-2px;line-height:1.05;}
+.t-hero{font-size:clamp(28px,4vw,56px);font-weight:600;letter-spacing:-1px;line-height:1.1;}
+.t-title{font-size:clamp(24px,3vw,40px);font-weight:600;letter-spacing:-.5px;line-height:1.2;}
+.t-subtitle{font-size:clamp(17px,2vw,21px);font-weight:400;line-height:1.55;color:var(--text2);}
+.t-body{font-size:17px;line-height:1.65;color:var(--text2);}
+.t-label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);}
+.t-mono{font-family:"SF Mono","Fira Code",monospace;font-size:13px;}
+
+/* ── LAYOUT ─────────────────────────────────────────── */
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+.wrap-narrow{max-width:720px;margin:0 auto;padding:0 24px;}
+.wrap-wide{max-width:1280px;margin:0 auto;padding:0 24px;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* ── ANIMATIONS ──────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:none;}
+.stagger-1{transition-delay:.05s}
+.stagger-2{transition-delay:.12s}
+.stagger-3{transition-delay:.19s}
+.stagger-4{transition-delay:.26s}
+
+/* ── NAV ─────────────────────────────────────────────── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;height:var(--nav-h);
+  background:rgba(250,250,250,0.72);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid var(--border);transition:all .3s;}
+@media(prefers-color-scheme:dark){
+  #nav{background:rgba(0,0,0,0.72);}
+}
+.nav-inner{height:var(--nav-h);display:flex;align-items:center;gap:0;padding:0 22px;}
+.nav-logo{font-size:18px;font-weight:700;letter-spacing:-.5px;color:var(--text);text-decoration:none;margin-right:auto;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:0;margin:0 auto;}
+.nav-links a{padding:6px 14px;font-size:13px;font-weight:400;color:var(--text2);text-decoration:none;border-radius:8px;transition:color .15s,background .15s;cursor:pointer;white-space:nowrap;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a.active{color:var(--text);font-weight:500;}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.nav-cta{background:var(--accent);color:#fff;padding:7px 16px;border-radius:980px;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .15s;border:none;}
+.nav-cta:hover{background:var(--accent-h);}
+.nav-streak{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--orange);font-weight:600;cursor:pointer;}
+
+/* ── BUTTONS ─────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:14px 26px;border-radius:980px;font-size:17px;font-weight:500;cursor:pointer;border:none;text-decoration:none;transition:all .15s;font-family:var(--font);}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent-h);transform:scale(1.02);}
+.btn-secondary{background:var(--surface2);color:var(--text);}
+.btn-secondary:hover{background:var(--surface3);}
+.btn-white{background:#fff;color:var(--text);}
+.btn-white:hover{background:var(--surface2);}
+.btn-sm{padding:9px 18px;font-size:15px;}
+.btn-xs{padding:7px 14px;font-size:13px;}
+
+/* ── CARDS ───────────────────────────────────────────── */
+.card{background:var(--surface);border-radius:var(--rl);border:.5px solid var(--border);padding:1.5rem;}
+.card-lg{border-radius:var(--rxl);padding:2rem;}
+.glass{background:rgba(255,255,255,0.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+@media(prefers-color-scheme:dark){.glass{background:rgba(28,28,30,0.6);}}
+.hover-lift{transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s;cursor:pointer;}
+.hover-lift:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+
+/* ── BADGES ──────────────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:980px;font-size:13px;font-weight:500;}
+.badge-blue{background:rgba(0,113,227,.1);color:var(--accent);}
+.badge-green{background:rgba(52,199,89,.1);color:#1a7a34;}
+.badge-orange{background:rgba(255,149,0,.12);color:#7d4900;}
+.badge-red{background:rgba(255,59,48,.1);color:#c0392b;}
+@media(prefers-color-scheme:dark){
+  .badge-green{color:#34c759;}
+  .badge-orange{color:#ff9500;}
+  .badge-red{color:#ff3b30;}
+}
+
+/* ── PROGRESS ────────────────────────────────────────── */
+.prog{background:var(--surface3);border-radius:980px;height:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:980px;background:var(--accent);transition:width .8s cubic-bezier(.16,1,.3,1);}
+.prog-fill.green{background:var(--green);}
+
+/* ── TABS ─────────────────────────────────────────────── */
+.pills{display:flex;gap:6px;padding:4px;background:var(--surface2);border-radius:10px;width:fit-content;margin-bottom:2rem;}
+.pill{padding:7px 18px;font-size:14px;font-weight:500;border-radius:8px;cursor:pointer;color:var(--text2);transition:all .15s;border:none;background:transparent;font-family:var(--font);}
+.pill.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow);}
+
+/* ── FORM ─────────────────────────────────────────────── */
+input,textarea,select{background:var(--surface2);border:.5px solid var(--border);border-radius:var(--r);padding:12px 16px;font-size:15px;color:var(--text);outline:none;font-family:var(--font);width:100%;transition:border-color .15s;}
+input:focus,textarea:focus{border-color:var(--accent);background:var(--surface);}
+textarea{resize:vertical;min-height:90px;}
+
+/* ── GRID ─────────────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;}
+
+/* ── SECTION ─────────────────────────────────────────── */
+.section{padding:80px 0;}
+.section-sm{padding:48px 0;}
+.section-label{margin-bottom:12px;}
+.section-title{margin-bottom:16px;}
+.section-sub{max-width:560px;margin:0 auto 48px;text-align:center;}
+
+/* ── HERO ─────────────────────────────────────────────── */
+.hero-section{min-height:calc(100vh - var(--nav-h));display:flex;align-items:center;padding:100px 0 80px;text-align:center;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;margin-bottom:24px;}
+.hero-title{margin-bottom:20px;}
+.hero-sub{max-width:600px;margin:0 auto 40px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;}
+.hero-stats{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;}
+.hero-stat-n{font-size:32px;font-weight:700;letter-spacing:-1px;color:var(--text);}
+.hero-stat-l{font-size:13px;color:var(--text2);margin-top:2px;}
+
+/* ── FEATURE BENTO ──────────────────────────────────── */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.bento-wide{grid-column:span 2;}
+.bento-tall{grid-row:span 2;}
+@media(max-width:768px){
+  .bento{grid-template-columns:1fr;}
+  .bento-wide,.bento-tall{grid-column:1;grid-row:auto;}
+}
+.bento-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--rxl);padding:2rem;overflow:hidden;position:relative;}
+.bento-card .icon-xl{font-size:40px;margin-bottom:16px;display:block;}
+
+/* ── STREAK / GAMIFICATION ──────────────────────────── */
+.streak-ring{width:72px;height:72px;border-radius:50%;border:3px solid var(--orange);display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0;}
+.streak-ring .n{font-size:22px;font-weight:700;color:var(--orange);line-height:1;}
+.streak-ring .l{font-size:9px;color:var(--text2);font-weight:500;}
+.achievement{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface2);border-radius:var(--r);}
+.achievement .icon{font-size:22px;}
+.achievement .info .title{font-size:14px;font-weight:500;}
+.achievement .info .sub{font-size:12px;color:var(--text2);}
+
+/* ── TESTIMONIAL ─────────────────────────────────────── */
+.quote{font-size:clamp(18px,2.5vw,24px);font-weight:400;line-height:1.55;color:var(--text);margin-bottom:20px;}
+.quote::before{content:"\201C";font-size:1.4em;color:var(--accent);line-height:0;vertical-align:-.2em;}
+.quote::after{content:"\201D";font-size:1.4em;color:var(--accent);line-height:0;vertical-align:-.2em;}
+
+/* ── SHARE ────────────────────────────────────────────── */
+.share-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:980px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:var(--font);transition:all .15s;}
+.share-wechat{background:#07c160;color:#fff;}
+.share-twitter{background:#000;color:#fff;}
+.share-copy{background:var(--surface2);color:var(--text);}
+.share-btn:hover{opacity:.85;transform:scale(1.04);}
+
+/* ── TICKER ────────────────────────────────────────────── */
+.ticker-wrap{overflow:hidden;white-space:nowrap;padding:14px 0;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);}
+.ticker-inner{display:inline-block;animation:ticker 28s linear infinite;}
+.ticker-inner:hover{animation-play-state:paused;}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:6px;margin-right:40px;font-size:13px;color:var(--text2);}
+.ticker-item strong{color:var(--text);}
+
+/* ── CALENDAR ────────────────────────────────────────── */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:6px;}
+.cal-dname{text-align:center;font-size:12px;font-weight:500;color:var(--text2);padding:4px;}
+.cal-cell{background:var(--surface2);border-radius:8px;min-height:68px;padding:6px;cursor:pointer;transition:background .15s;}
+.cal-cell:hover{background:var(--surface3);}
+.cal-cell.today{background:rgba(0,113,227,.08);outline:1.5px solid var(--accent);}
+.cal-cell.dim .cal-d{color:var(--text3);}
+.cal-d{font-size:12px;font-weight:600;margin-bottom:3px;}
+.cal-ev{font-size:9px;padding:2px 4px;border-radius:4px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;}
+
+/* ── POST ─────────────────────────────────────────────── */
+.post{padding:20px 0;border-bottom:.5px solid var(--border);}
+.post:last-child{border-bottom:none;}
+.post-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;}
+.av-sm{width:28px;height:28px;font-size:11px;}
+.post-name{font-size:14px;font-weight:600;}
+.post-meta{font-size:12px;color:var(--text2);}
+.post-body{font-size:15px;line-height:1.65;color:var(--text);margin-bottom:12px;}
+.post-acts{display:flex;gap:18px;}
+.pa{font-size:13px;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:4px;transition:color .15s;background:none;border:none;font-family:var(--font);padding:0;}
+.pa:hover{color:var(--accent);}
+.pa.liked{color:var(--red);}
+
+/* ── RESOURCE ─────────────────────────────────────────── */
+.res{display:flex;gap:14px;align-items:flex-start;padding:16px;background:var(--surface);border:.5px solid var(--border);border-radius:var(--rl);transition:all .15s;cursor:pointer;}
+.res:hover{border-color:var(--border2);box-shadow:var(--shadow);}
+.res-ico{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.res-ttl{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px;}
+.res-dsc{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:6px;}
+.res-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.res-tag{font-size:11px;padding:2px 8px;border-radius:980px;background:var(--surface2);color:var(--text2);font-weight:500;}
+
+/* ── LEADERBOARD ─────────────────────────────────────── */
+.lb-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid var(--border);}
+.lb-rank{font-size:14px;font-weight:700;width:24px;color:var(--text2);}
+.lb-rank.gold{color:#f5a623;}
+.lb-rank.silver{color:#9b9b9b;}
+.lb-rank.bronze{color:#b87333;}
+.lb-pts{font-size:13px;font-weight:600;margin-left:auto;color:var(--accent);}
+
+/* ── MOBILE ────────────────────────────────────────────── */
+@media(max-width:640px){
+  .nav-links{display:none;}
+  .hero-stats{gap:24px;}
+  .hero-stat-n{font-size:26px;}
+  .section{padding:56px 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <span class="nav-logo" onclick="navigate('home')" style="cursor:pointer;">AI<span>Ke</span></span>
+    <div class="nav-links">
+      <a data-page="home"      onclick="navigate('home')">首页</a>
+      <a data-page="courses"   onclick="navigate('courses')">课程</a>
+      <a data-page="materials" onclick="navigate('materials')">资料库</a>
+      <a data-page="community" onclick="navigate('community')">社区</a>
+      <a data-page="calendar"  onclick="navigate('calendar')">活动</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-streak" title="学习连击" id="nav-streak-display">
+        <i class="ti ti-flame"></i><span id="streak-count">7</span>
+      </div>
+      <button class="nav-cta" onclick="navigate('community')">免费加入</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HOME ══════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="wrap" style="width:100%;">
+      <div class="hero-eyebrow reveal">
+        <div class="badge badge-blue"><i class="ti ti-sparkles"></i> 第一期招募中</div>
+      </div>
+      <h1 class="t-display hero-title reveal stagger-1">
+        AI 时代的<br>家长竞争力
+      </h1>
+      <p class="t-subtitle hero-sub reveal stagger-2">
+        专为有远见的家长打造。12周掌握 AI 工具，用科技陪伴孩子成长。<br>已有 <strong>10,000+</strong> 个家庭在这里开始了改变。
+      </p>
+      <div class="hero-btns reveal stagger-3">
+        <button class="btn btn-primary" onclick="navigate('courses')">
+          开始免费学习 <i class="ti ti-arrow-right"></i>
+        </button>
+        <button class="btn btn-secondary" onclick="playDemo()">
+          <i class="ti ti-player-play"></i> 观看课程预览
+        </button>
+      </div>
+      <div class="hero-stats reveal stagger-4">
+        <div style="text-align:center;">
+          <div class="hero-stat-n" id="counter-families">0</div>
+          <div class="hero-stat-l">家庭已加入</div>
+        </div>
+        <div style="text-align:center;">
+          <div class="hero-stat-n">98%</div>
+          <div class="hero-stat-l">课程完成率</div>
+        </div>
+        <div style="text-align:center;">
+          <div class="hero-stat-n">4.9★</div>
+          <div class="hero-stat-l">家长评分</div>
+        </div>
+        <div style="text-align:center;">
+          <div class="hero-stat-n">#1</div>
+          <div class="hero-stat-l">家长 AI 教育平台</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+
+  <!-- Bento features -->
+  <section class="section">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:48px;">
+        <p class="t-label section-label reveal">为什么选择 AIKe</p>
+        <h2 class="t-title reveal stagger-1">为家长重新设计的 AI 教育</h2>
+      </div>
+      <div class="bento reveal">
+        <div class="bento-card bento-wide hover-lift" style="background:linear-gradient(135deg,#0071e3 0%,#00c6ff 100%);">
+          <span class="icon-xl">🧠</span>
+          <h3 style="font-size:22px;font-weight:600;color:#fff;margin-bottom:8px;">零基础也能学会</h3>
+          <p style="font-size:15px;color:rgba(255,255,255,.8);line-height:1.6;">不需要任何技术背景。每节课20分钟，用生活场景讲透 AI 原理。完成率是行业平均的 3 倍。</p>
+          <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge" style="background:rgba(255,255,255,.2);color:#fff;">无代码</span>
+            <span class="badge" style="background:rgba(255,255,255,.2);color:#fff;">中文授课</span>
+            <span class="badge" style="background:rgba(255,255,255,.2);color:#fff;">随时学</span>
+          </div>
+        </div>
+        <div class="bento-card hover-lift">
+          <span class="icon-xl">🔥</span>
+          <h3 style="font-size:20px;font-weight:600;margin-bottom:8px;">每日打卡系统</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px;">连续学习解锁专属勋章，社区排行榜让学习变得有趣</p>
+          <div style="display:flex;gap:16px;align-items:center;">
+            <div class="streak-ring"><div class="n" id="home-streak">7</div><div class="l">天连击</div></div>
+            <div style="flex:1;">
+              <div style="font-size:13px;color:var(--text2);margin-bottom:6px;">本周进度</div>
+              <div class="prog"><div class="prog-fill" style="width:71%"></div></div>
+              <div style="font-size:12px;color:var(--text2);margin-top:4px;">5/7 天完成</div>
+            </div>
+          </div>
+        </div>
+        <div class="bento-card hover-lift">
+          <span class="icon-xl">👨‍👩‍👧</span>
+          <h3 style="font-size:20px;font-weight:600;margin-bottom:8px;">亲子共学项目</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.6;">48个亲子 AI 项目，从绘本创作到编程启蒙，每个周末的亲子时间</p>
+        </div>
+        <div class="bento-card hover-lift">
+          <span class="icon-xl">🌐</span>
+          <h3 style="font-size:20px;font-weight:600;margin-bottom:8px;">全球家长社区</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.6;">连接北上广深、硅谷、新加坡的家长群体，分享经验，互相成就</p>
+        </div>
+        <div class="bento-card bento-wide hover-lift" style="background:var(--surface2);">
+          <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+            <div style="flex:1;min-width:200px;">
+              <span class="icon-xl">📈</span>
+              <h3 style="font-size:22px;font-weight:600;margin-bottom:8px;">学完即用，立竿见影</h3>
+              <p style="font-size:15px;color:var(--text2);line-height:1.6;">学员平均在第3节课后就能用 AI 解决实际问题。96% 的家长表示课程改变了和孩子的科技对话方式。</p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex-shrink:0;">
+              <div class="card" style="text-align:center;padding:16px 12px;">
+                <div style="font-size:26px;font-weight:700;color:var(--accent);">3节课</div>
+                <div style="font-size:12px;color:var(--text2);">上手第一个AI工具</div>
+              </div>
+              <div class="card" style="text-align:center;padding:16px 12px;">
+                <div style="font-size:26px;font-weight:700;color:var(--green);">96%</div>
+                <div style="font-size:12px;color:var(--text2);">学员持续推荐</div>
+              </div>
+              <div class="card" style="text-align:center;padding:16px 12px;">
+                <div style="font-size:26px;font-weight:700;color:var(--orange);">12周</div>
+                <div style="font-size:12px;color:var(--text2);">系统AI素养</div>
+              </div>
+              <div class="card" style="text-align:center;padding:16px 12px;">
+                <div style="font-size:26px;font-weight:700;">4.9★</div>
+                <div style="font-size:12px;color:var(--text2);">平均课程评分</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background:var(--surface);">
+    <div class="wrap-narrow" style="text-align:center;">
+      <p class="t-label section-label reveal">真实家长故事</p>
+      <h2 class="t-title reveal stagger-1" style="margin-bottom:48px;">改变，从一个家庭开始</h2>
+      <div class="g2">
+        <div class="card card-lg reveal stagger-1" style="text-align:left;">
+          <p class="quote" style="font-size:17px;">"上完第一期课，我终于能和孩子聊 ChatGPT 了。孩子说：妈妈你懂的比我同学的爸妈多！那一刻真的很有成就感。"</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+            <div class="av" style="background:#e1f5ee;color:#0f6e56;">林</div>
+            <div><div style="font-size:14px;font-weight:600;">林妈妈</div><div style="font-size:12px;color:var(--text2);">上海 · 两个孩子的妈妈 · 第一期学员</div></div>
+            <div style="margin-left:auto;display:flex;gap:6px;">
+              <span style="color:var(--orange);">★★★★★</span>
+            </div>
+          </div>
+        </div>
+        <div class="card card-lg reveal stagger-2" style="text-align:left;">
+          <p class="quote" style="font-size:17px;">"孩子暑假做了一本 AI 绘本，我全程陪他完成。那种一起创造的感觉，是任何补习班都给不了的。"</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+            <div class="av" style="background:#fbeaf0;color:#993556;">王</div>
+            <div><div style="font-size:14px;font-weight:600;">王爸爸</div><div style="font-size:12px;color:var(--text2);">北京 · 科技从业者 · 第一期学员</div></div>
+            <div style="margin-left:auto;"><span style="color:var(--orange);">★★★★★</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Press / Social Proof -->
+  <section class="section-sm">
+    <div class="wrap" style="text-align:center;">
+      <p class="t-label reveal" style="margin-bottom:24px;">媒体报道 & 合作伙伴</p>
+      <div style="display:flex;gap:32px;justify-content:center;align-items:center;flex-wrap:wrap;opacity:.5;" class="reveal stagger-1">
+        <span style="font-size:22px;font-weight:700;letter-spacing:-1px;">TechCrunch</span>
+        <span style="font-size:20px;font-weight:300;letter-spacing:4px;">WIRED</span>
+        <span style="font-size:18px;font-weight:700;">36氪</span>
+        <span style="font-size:20px;font-weight:700;font-style:italic;">Forbes</span>
+        <span style="font-size:16px;font-weight:600;letter-spacing:2px;">MIT TECH REVIEW</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background:var(--text);color:var(--bg);">
+    <div class="wrap-narrow" style="text-align:center;">
+      <h2 class="t-title reveal" style="color:#fff;margin-bottom:16px;">现在加入，改变孩子的未来</h2>
+      <p class="t-subtitle reveal stagger-1" style="color:rgba(255,255,255,.6);margin-bottom:32px;">第一期限招 500 名家长，目前已满 65%</p>
+      <div class="prog reveal stagger-2" style="max-width:400px;margin:0 auto 8px;background:rgba(255,255,255,.2);"><div class="prog-fill" style="width:65%;background:#fff;"></div></div>
+      <div style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:32px;" class="reveal stagger-2">326 / 500 人</div>
+      <div style="display:flex;gap:10px;max-width:440px;margin:0 auto;" class="reveal stagger-3">
+        <input type="email" id="hero-email" placeholder="your@email.com" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff;flex:1;">
+        <button class="btn btn-white btn-sm" onclick="joinWaitlist()">免费加入</button>
+      </div>
+      <p style="font-size:13px;color:rgba(255,255,255,.4);margin-top:14px;" class="reveal stagger-4">免费 · 无需信用卡 · 随时退出</p>
+      <!-- Share row -->
+      <div style="margin-top:32px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;" class="reveal stagger-4">
+        <span style="font-size:13px;color:rgba(255,255,255,.4);align-self:center;">分享给更多家长：</span>
+        <button class="share-btn share-wechat" onclick="shareWeChat()"><i class="ti ti-brand-wechat"></i> 微信分享</button>
+        <button class="share-btn share-twitter" onclick="shareTwitter()"><i class="ti ti-brand-x"></i> Tweet</button>
+        <button class="share-btn share-copy" onclick="copyLink()"><i class="ti ti-link"></i> 复制链接</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══ COURSES ════════════════════════════════════════════ -->
+<div id="page-courses" class="page">
+  <div class="wrap" style="padding-top:calc(var(--nav-h) + 48px);">
+
+    <div style="text-align:center;margin-bottom:48px;">
+      <p class="t-label reveal">12 个模块 · 系统学习</p>
+      <h1 class="t-hero reveal stagger-1" style="margin:12px 0;">专为家长设计的<br>AI 课程体系</h1>
+      <p class="t-subtitle reveal stagger-2">从零到实战，每节课20分钟，随时随地学习</p>
+    </div>
+
+    <!-- Pills -->
+    <div style="display:flex;justify-content:center;margin-bottom:40px;" class="reveal">
+      <div class="pills" id="course-pills">
+        <button class="pill active" onclick="filterCourses('all',this)">全部</button>
+        <button class="pill" onclick="filterCourses('intro',this)">入门必修</button>
+        <button class="pill" onclick="filterCourses('family',this)">亲子共学</button>
+        <button class="pill" onclick="filterCourses('tools',this)">工具实战</button>
+        <button class="pill" onclick="filterCourses('literacy',this)">素养培育</button>
+      </div>
+    </div>
+
+    <div id="course-grid" class="g3" style="margin-bottom:60px;"></div>
+
+    <!-- Detail panel -->
+    <div id="course-panel" style="display:none;margin-bottom:48px;"></div>
+
+  </div>
+</div>
+
+<!-- ══ MATERIALS ══════════════════════════════════════════ -->
+<div id="page-materials" class="page">
+  <div class="wrap" style="padding-top:calc(var(--nav-h) + 48px);">
+
+    <div style="margin-bottom:40px;">
+      <p class="t-label reveal">精心策划的知识库</p>
+      <h1 class="t-hero reveal stagger-1" style="margin:12px 0 16px;">学习资料库</h1>
+      <p class="t-subtitle reveal stagger-2" style="text-align:left;">文章、视频、工具推荐和书单，持续更新</p>
+    </div>
+
+    <!-- Search -->
+    <div style="position:relative;margin-bottom:28px;" class="reveal">
+      <i class="ti ti-search" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text2);font-size:18px;"></i>
+      <input type="text" placeholder="搜索资料…" style="padding-left:48px;font-size:16px;height:50px;border-radius:var(--rl);" oninput="filterMaterials(this.value)">
+    </div>
+
+    <div style="display:flex;margin-bottom:32px;" class="reveal">
+      <div class="pills" id="mat-pills">
+        <button class="pill active" onclick="filterMat('all',this)">全部</button>
+        <button class="pill" onclick="filterMat('article',this)">文章</button>
+        <button class="pill" onclick="filterMat('video',this)">视频</button>
+        <button class="pill" onclick="filterMat('tool',this)">工具推荐</button>
+        <button class="pill" onclick="filterMat('book',this)">书单</button>
+      </div>
+    </div>
+
+    <div id="mat-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:60px;"></div>
+
+  </div>
+</div>
+
+<!-- ══ COMMUNITY ═════════════════════════════════════════ -->
+<div id="page-community" class="page">
+  <div class="wrap" style="padding-top:calc(var(--nav-h) + 48px);">
+
+    <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;margin-bottom:48px;">
+
+      <!-- Feed -->
+      <div style="flex:1;min-width:280px;">
+        <h1 class="t-hero reveal" style="margin-bottom:8px;">社区</h1>
+        <p class="t-body reveal stagger-1" style="margin-bottom:28px;">和来自全国的家长一起学习、分享、成长</p>
+
+        <!-- Composer -->
+        <div class="card reveal stagger-2" style="margin-bottom:20px;padding:1.25rem;">
+          <textarea id="post-input" placeholder="分享你的学习心得、亲子项目或提问…" style="margin-bottom:12px;border-radius:10px;"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-secondary btn-xs" onclick="setTag('学习分享')"><i class="ti ti-tag"></i> 分享</button>
+              <button class="btn btn-secondary btn-xs" onclick="setTag('项目展示')"><i class="ti ti-star"></i> 项目</button>
+              <button class="btn btn-secondary btn-xs" onclick="setTag('提问求助')"><i class="ti ti-help"></i> 提问</button>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="submitPost()">发布</button>
+          </div>
+        </div>
+
+        <!-- Filter pills -->
+        <div class="pills reveal stagger-3" id="feed-pills" style="margin-bottom:20px;">
+          <button class="pill active" onclick="filterFeed('all',this)">全部</button>
+          <button class="pill" onclick="filterFeed('学习分享',this)">学习分享</button>
+          <button class="pill" onclick="filterFeed('项目展示',this)">项目展示</button>
+          <button class="pill" onclick="filterFeed('提问求助',this)">提问</button>
+        </div>
+
+        <div id="feed" class="reveal stagger-4"></div>
+      </div>
+
+      <!-- Sidebar -->
+      <div style="width:260px;flex-shrink:0;display:flex;flex-direction:column;gap:16px;">
+        <!-- My progress -->
+        <div class="card reveal">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div class="streak-ring"><div class="n" id="comm-streak">7</div><div class="l">天连击</div></div>
+            <div>
+              <div style="font-size:15px;font-weight:600;">我的进度</div>
+              <div style="font-size:13px;color:var(--text2);">第一期学员</div>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:6px;">课程进度 <strong style="color:var(--text);">5/12</strong></div>
+          <div class="prog" style="margin-bottom:16px;"><div class="prog-fill" style="width:42%"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="achievement"><span class="icon">🔥</span><div class="info"><div class="title">7天连击</div><div class="sub">连续学习达成</div></div></div>
+            <div class="achievement"><span class="icon">🌟</span><div class="info"><div class="title">第一个项目</div><div class="sub">已分享AI绘本</div></div></div>
+            <div class="achievement" style="opacity:.4;"><span class="icon">🏆</span><div class="info"><div class="title">课程达人</div><div class="sub">完成8课解锁</div></div></div>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="card reveal stagger-1">
+          <h3 style="font-size:15px;font-weight:600;margin-bottom:14px;"><i class="ti ti-trophy" style="color:var(--orange);vertical-align:-2px;"></i> 本周排行</h3>
+          <div id="leaderboard"></div>
+        </div>
+
+        <!-- Hot topics -->
+        <div class="card reveal stagger-2">
+          <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;">热门话题</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;" id="hot-topics"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CALENDAR ═══════════════════════════════════════════ -->
+<div id="page-calendar" class="page">
+  <div class="wrap" style="padding-top:calc(var(--nav-h) + 48px);">
+
+    <div style="margin-bottom:40px;">
+      <p class="t-label reveal">精彩活动，持续更新</p>
+      <h1 class="t-hero reveal stagger-1" style="margin:12px 0 0;">活动日历</h1>
+    </div>
+
+    <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;margin-bottom:60px;">
+
+      <!-- Calendar -->
+      <div style="flex:1;min-width:300px;" class="reveal">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <button onclick="changeMonth(-1)" style="width:36px;height:36px;border-radius:50%;background:var(--surface2);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:16px;"><i class="ti ti-chevron-left"></i></button>
+          <h2 id="cal-title" style="flex:1;text-align:center;font-size:20px;font-weight:600;"></h2>
+          <button onclick="changeMonth(1)" style="width:36px;height:36px;border-radius:50%;background:var(--surface2);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:16px;"><i class="ti ti-chevron-right"></i></button>
+        </div>
+        <div class="cal-hdr">
+          <div class="cal-dname">日</div><div class="cal-dname">一</div><div class="cal-dname">二</div>
+          <div class="cal-dname">三</div><div class="cal-dname">四</div><div class="cal-dname">五</div><div class="cal-dname">六</div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+
+      <!-- Upcoming events -->
+      <div style="width:280px;flex-shrink:0;" class="reveal stagger-1">
+        <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;">即将举行</h3>
+        <div id="event-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer style="background:var(--surface);border-top:.5px solid var(--border);padding:40px 0 32px;">
+  <div class="wrap">
+    <div style="display:flex;gap:32px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:32px;">
+      <div>
+        <div style="font-size:20px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px;">AI<span style="color:var(--accent);">Ke</span></div>
+        <p style="font-size:13px;color:var(--text2);max-width:240px;line-height:1.6;">AI literacy for every family.<br>Building the future, one parent at a time.</p>
+      </div>
+      <div style="display:flex;gap:40px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;">平台</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a onclick="navigate('courses')" style="font-size:14px;color:var(--text2);cursor:pointer;text-decoration:none;">课程</a>
+            <a onclick="navigate('materials')" style="font-size:14px;color:var(--text2);cursor:pointer;text-decoration:none;">资料库</a>
+            <a onclick="navigate('community')" style="font-size:14px;color:var(--text2);cursor:pointer;text-decoration:none;">社区</a>
+            <a onclick="navigate('calendar')" style="font-size:14px;color:var(--text2);cursor:pointer;text-decoration:none;">活动</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;">关注我们</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a style="font-size:14px;color:var(--text2);text-decoration:none;cursor:pointer;">微信公众号</a>
+            <a style="font-size:14px;color:var(--text2);text-decoration:none;cursor:pointer;">小红书</a>
+            <a style="font-size:14px;color:var(--text2);text-decoration:none;cursor:pointer;">Twitter / X</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:.5px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <p style="font-size:12px;color:var(--text3);">© 2026 AIKe Inc. All rights reserved.</p>
+      <div style="display:flex;gap:12px;">
+        <button class="share-btn share-wechat" onclick="shareWeChat()" style="font-size:12px;padding:6px 12px;"><i class="ti ti-brand-wechat"></i> 分享</button>
+        <button class="share-btn share-twitter" onclick="shareTwitter()" style="font-size:12px;padding:6px 12px;"><i class="ti ti-brand-x"></i></button>
+        <button class="share-btn share-copy" onclick="copyLink()" style="font-size:12px;padding:6px 12px;"><i class="ti ti-link"></i> 复制链接</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ SCRIPTS ════════════════════════════════════════════ -->
+<script>
+// ── DATA ──────────────────────────────────────────────────
+const COURSES=[
+  {id:1,cat:'intro',label:'入门必修',bg:'#dbeafe',tc:'#1d4ed8',icon:'ti-brain',title:'AI 是什么',desc:'从零开始理解人工智能，无需数学基础',detail:'课程涵盖 AI 历史、机器学习基本概念、大语言模型原理，全程用生活例子解释，无公式无代码。共4节课，每节约20分钟。',lessons:4,students:182,weeks:'2周',level:'零基础',rating:4.9},
+  {id:2,cat:'intro',label:'入门必修',bg:'#dbeafe',tc:'#1d4ed8',icon:'ti-chart-dots',title:'数据与算法的故事',desc:'推荐算法、数据隐私如何影响你的日常生活',detail:'从抖音推荐、地图导航到购物算法，用故事讲清楚算法逻辑与社会影响。',lessons:3,students:95,weeks:'1.5周',level:'零基础',rating:4.8},
+  {id:3,cat:'family',label:'亲子共学',bg:'#dcfce7',tc:'#15803d',icon:'ti-message-circle',title:'和孩子聊 AI',desc:'建立家庭科技对话，成为孩子的第一个AI向导',detail:'提供亲子对话脚本、讨论问题卡，让家长成为孩子的科技引导者。包含6节课及配套亲子练习材料。',lessons:6,students:134,weeks:'3周',level:'入门',rating:5.0},
+  {id:4,cat:'family',label:'亲子共学',bg:'#dcfce7',tc:'#15803d',icon:'ti-puzzle',title:'和孩子做 AI 小项目',desc:'6个低门槛亲子项目，不需要编程',detail:'涵盖AI绘本、AI作曲、故事生成等6个亲子项目，有详细步骤指南和材料包。',lessons:5,students:78,weeks:'2周',level:'入门',rating:4.9},
+  {id:5,cat:'tools',label:'工具实战',bg:'#fef9c3',tc:'#854d0e',icon:'ti-tool',title:'AI 工具实战',desc:'ChatGPT、Midjourney、NotebookLM 上手使用',detail:'每节课专注一个工具，结合家长日常场景给出实操练习。含课后作业和社区点评。',lessons:8,students:211,weeks:'4周',level:'入门',rating:4.9},
+  {id:6,cat:'tools',label:'工具实战',bg:'#fef9c3',tc:'#854d0e',icon:'ti-wand',title:'AI 写作与创作',desc:'用 AI 辅助写作、生成图片、制作视频',detail:'学习写好Prompt，使用AI创作故事、海报、短视频，有大量实战模板和案例库。',lessons:6,students:143,weeks:'3周',level:'初级',rating:4.8},
+  {id:7,cat:'literacy',label:'素养培育',bg:'#fce7f3',tc:'#9d174d',icon:'ti-shield',title:'AI 伦理与安全',desc:'数据隐私、算法偏见，帮孩子建立健康习惯',detail:'涵盖隐私保护、虚假信息识别、屏幕时间管理，提供家庭数字规则制定工具包。',lessons:5,students:97,weeks:'2.5周',level:'入门',rating:4.7},
+  {id:8,cat:'literacy',label:'素养培育',bg:'#fce7f3',tc:'#9d174d',icon:'ti-eye',title:'识别 AI 生成内容',desc:'辨别AI图片、文章和视频的实战技能',detail:'介绍常见AI内容特征、检测工具，培养批判性思维，避免被虚假信息误导。含大量案例分析。',lessons:4,students:62,weeks:'2周',level:'入门',rating:4.8},
+];
+
+const MATERIALS=[
+  {id:1,type:'article',bg:'#dbeafe',ic:'#1d4ed8',icon:'ti-article',title:'ChatGPT 家长实用指南（2026版）',desc:'最新功能更新，10个家长最常用场景操作步骤',tags:['入门','ChatGPT'],time:'15分钟阅读',date:'2026-06-10'},
+  {id:2,type:'article',bg:'#dbeafe',ic:'#1d4ed8',icon:'ti-article',title:'怎么跟小学生解释"AI是什么"',desc:'用孩子能理解的比喻，让科技对话更自然',tags:['亲子','沟通'],time:'8分钟阅读',date:'2026-06-05'},
+  {id:3,type:'article',bg:'#dbeafe',ic:'#1d4ed8',icon:'ti-article',title:'2026年家长必知的5个AI趋势',desc:'AI在教育领域的最新动态和对家庭的影响',tags:['趋势','教育'],time:'10分钟阅读',date:'2026-06-18'},
+  {id:4,type:'video',bg:'#fce7f3',ic:'#9d174d',icon:'ti-player-play',title:'Midjourney 从入门到上手（视频）',desc:'30分钟讲完核心操作，附练习素材下载',tags:['工具','Midjourney'],time:'30分钟',date:'2026-05-28'},
+  {id:5,type:'video',bg:'#fce7f3',ic:'#9d174d',icon:'ti-player-play',title:'NotebookLM 整理错题本教程',desc:'录屏演示完整操作流程，零基础可跟做',tags:['工具','学习'],time:'18分钟',date:'2026-06-01'},
+  {id:6,type:'tool',bg:'#fef9c3',ic:'#854d0e',icon:'ti-tool',title:'家长 AI 工具箱（精选6款）',desc:'每款工具附使用场景、难度评级和中文教程链接',tags:['工具推荐'],time:'收藏备用',date:'2026-06-15'},
+  {id:7,type:'tool',bg:'#fef9c3',ic:'#854d0e',icon:'ti-tool',title:'AI 提问模板库（30个场景）',desc:'辅导作业、规划行程、学习计划，复制即用',tags:['Prompt','模板'],time:'收藏备用',date:'2026-06-08'},
+  {id:8,type:'book',bg:'#dcfce7',ic:'#15803d',icon:'ti-book',title:'《给忙碌家长的 AI 入门书》',desc:'100页图文版，无技术门槛，地铁通勤也能读',tags:['书单','入门'],time:'100页',date:'2026-04-20'},
+  {id:9,type:'book',bg:'#dcfce7',ic:'#15803d',icon:'ti-book',title:'《养育数字时代的孩子》',desc:'科技素养、屏幕时间、创造力培养亲子读物',tags:['书单','亲子'],time:'256页',date:'2026-03-15'},
+];
+
+let POSTS=[
+  {id:1,name:'林妈妈',city:'上海',av:'林',bg:'#dcfce7',tc:'#15803d',cat:'学习分享',text:'刚用 ChatGPT 帮孩子整理了一份数学错题本，按照知识点分类，孩子说比自己整理的清楚多了！推荐大家试试 NotebookLM，上传作业纸扫描就能自动归类。这是我上完第3节课就做到的，真的很有成就感 🎉',time:'2小时前',likes:24,comments:7,liked:false},
+  {id:2,name:'王爸爸',city:'北京',av:'王',bg:'#fce7f3',tc:'#9d174d',cat:'项目展示',text:'孩子暑假做了一本 AI 绘本《小猫学编程》，我负责帮他写 Prompt，最终效果超出预期！16张插图全部用 Midjourney 生成，准备打印出来送给幼儿园老师。整个过程孩子参与度超高，比任何补习班都有效。',time:'昨天',likes:47,comments:12,liked:false},
+  {id:3,name:'陈妈妈',city:'成都',av:'陈',bg:'#dbeafe',tc:'#1d4ed8',cat:'提问求助',text:'请问有人用过 Kimi 辅导孩子语文作文吗？孩子三年级，老师说作文逻辑不太清晰。想知道该怎么引导 AI 给出合适的修改建议，而不是直接帮孩子写。求大家分享经验！',time:'2天前',likes:8,comments:15,liked:false},
+  {id:4,name:'张妈妈',city:'广州',av:'张',bg:'#dcfce7',tc:'#15803d',cat:'学习分享',text:'今天完成了「AI 工具实战」第5节课 ✅ 学会了用 AI 生成每周家庭食谱！根据孩子口味偏好和食材预算，每次生成7天菜单+采购清单，太实用了。连续打卡第14天，感谢社区的大家！',time:'3天前',likes:33,comments:5,liked:false},
+  {id:5,name:'赵爸爸',city:'杭州',av:'赵',bg:'#fef9c3',tc:'#854d0e',cat:'项目展示',text:'分享亲子项目：用 AI 制作了孩子的暑假旅行日记。孩子每天用语音记录见闻，我用 AI 整理成图文并茂的日记，最后做成电子相册。孩子说这是他最珍贵的礼物，这个暑假真的值了。',time:'4天前',likes:61,comments:18,liked:false},
+];
+
+const EVENTS=[
+  {id:1,y:2026,m:6,d:28,title:'【直播】大模型时代如何辅导孩子作文',time:'20:00',type:'直播',bg:'#dcfce7',tc:'#15803d',free:true,n:86},
+  {id:2,y:2026,m:7,d:5,title:'第一期亲子 AI 项目挑战赛',time:'10:00',type:'亲子',bg:'#dbeafe',tc:'#1d4ed8',free:true,n:42},
+  {id:3,y:2026,m:7,d:12,title:'AI 工具实战工作坊（线下·上海）',time:'14:00',type:'线下',bg:'#fef9c3',tc:'#854d0e',free:false,n:30},
+  {id:4,y:2026,m:7,d:19,title:'【直播】如何评估孩子 AI 学习进展',time:'20:00',type:'直播',bg:'#dcfce7',tc:'#15803d',free:true,n:55},
+  {id:5,y:2026,m:7,d:26,title:'第一期结业典礼暨颁证仪式',time:'15:00',type:'庆典',bg:'#fce7f3',tc:'#9d174d',free:true,n:120},
+  {id:6,y:2026,m:8,d:2,title:'第二期招募启动直播',time:'20:00',type:'直播',bg:'#dcfce7',tc:'#15803d',free:true,n:0},
+];
+
+const LEADERBOARD=[
+  {name:'林妈妈',av:'林',bg:'#dcfce7',tc:'#15803d',pts:2840,streak:21},
+  {name:'王爸爸',av:'王',bg:'#fce7f3',tc:'#9d174d',pts:2610,streak:14},
+  {name:'张妈妈',av:'张',bg:'#dcfce7',tc:'#15803d',pts:2350,streak:18},
+  {name:'赵爸爸',av:'赵',bg:'#fef9c3',tc:'#854d0e',pts:2180,streak:9},
+  {name:'我',av:'我',bg:'#dbeafe',tc:'#1d4ed8',pts:1760,streak:7,me:true},
+];
+
+// ── STATE ─────────────────────────────────────────────────
+let streak=7, curCat='all', curMatType='all', curFeedCat='all';
+let postTag='学习分享';
+let calY=2026, calM=6;
+
+// ── ROUTER ────────────────────────────────────────────────
+const PAGES=['home','courses','materials','community','calendar'];
+function navigate(pg){
+  if(!PAGES.includes(pg)) pg='home';
+  PAGES.forEach(p=>{
+    document.getElementById('page-'+p).classList.toggle('active',p===pg);
+  });
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a=>{
+    a.classList.toggle('active',(a.dataset||{}).page===pg);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(initReveal,80);
+  if(pg==='calendar') renderCalendar();
+}
+window.addEventListener('hashchange',()=>navigate(location.hash.replace('#','')||'home'));
+
+// ── REVEAL ANIMATIONS ────────────────────────────────────
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+}
+
+// ── COUNTER ──────────────────────────────────────────────
+function animateCounter(el,target,dur=2000){
+  let start=null;
+  function step(ts){
+    if(!start) start=ts;
+    const prog=Math.min((ts-start)/dur,1);
+    el.textContent=Math.floor(prog*target).toLocaleString();
+    if(prog<1) requestAnimationFrame(step);
+    else el.textContent=target.toLocaleString();
+  }
+  requestAnimationFrame(step);
+}
+
+// ── TICKER ────────────────────────────────────────────────
+function initTicker(){
+  const items=[
+    '🎉 <strong>林妈妈</strong> 完成了「AI是什么」第4节课',
+    '🔥 <strong>王爸爸</strong> 分享了亲子绘本项目，获得 47 个点赞',
+    '⭐ <strong>张妈妈</strong> 连续打卡 21 天，解锁「坚持达人」勋章',
+    '🚀 <strong>新学员</strong> 赵爸爸加入了社区',
+    '📚 <strong>陈妈妈</strong> 上传了「作文辅导实战笔记」',
+    '🌟 <strong>本周挑战赛</strong> 已有 42 个家庭报名',
+    '💡 <strong>新资料</strong> ChatGPT 2026家长指南已上线',
+    '🎓 <strong>刘爸爸</strong> 完成全部12个课程模块，获得结业证书',
+  ];
+  const html=items.concat(items).map(i=>`<span class="ticker-item">${i}</span>`).join('');
+  document.getElementById('ticker').innerHTML=html;
+}
+
+// ── COURSES ───────────────────────────────────────────────
+function courseCard(c){
+  return`<div class="card hover-lift" onclick="openCourse(${c.id})" style="cursor:pointer;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+      <div style="width:44px;height:44px;border-radius:10px;background:${c.bg};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;"><i class="ti ${c.icon}" style="color:${c.tc}"></i></div>
+      <span class="badge" style="background:${c.bg};color:${c.tc};font-size:11px;">${c.label}</span>
+    </div>
+    <h3 style="font-size:17px;font-weight:600;margin-bottom:6px;">${c.title}</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px;">${c.desc}</p>
+    <div style="display:flex;gap:12px;font-size:12px;color:var(--text2);flex-wrap:wrap;margin-bottom:14px;">
+      <span><i class="ti ti-clock" style="vertical-align:-1px"></i> ${c.lessons}节 · ${c.weeks}</span>
+      <span><i class="ti ti-users" style="vertical-align:-1px"></i> ${c.students.toLocaleString()}人</span>
+      <span><i class="ti ti-star" style="vertical-align:-1px"></i> ${c.rating}</span>
+    </div>
+    <div class="prog"><div class="prog-fill" style="width:0%;" data-pct="${Math.floor(Math.random()*80)+10}"></div></div>
+    <div style="font-size:11px;color:var(--text2);margin-top:4px;">已有 ${Math.floor(c.students*.42)} 人完成</div>
+  </div>`;
+}
+
+function filterCourses(cat,btn){
+  curCat=cat;
+  document.querySelectorAll('#course-pills .pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const list=cat==='all'?COURSES:COURSES.filter(c=>c.cat===cat);
+  document.getElementById('course-grid').innerHTML=list.map(courseCard).join('');
+  document.getElementById('course-panel').style.display='none';
+  animateProgressBars();
+}
+
+function openCourse(id){
+  const c=COURSES.find(x=>x.id===id);
+  if(!c) return;
+  const el=document.getElementById('course-panel');
+  el.style.display='block';
+  el.innerHTML=`<div class="card card-lg" style="border:1.5px solid ${c.bg};">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+      <div style="flex:1;">
+        <span class="badge" style="background:${c.bg};color:${c.tc};margin-bottom:12px;">${c.label}</span>
+        <h2 style="font-size:26px;font-weight:700;margin-bottom:8px;">${c.title}</h2>
+        <p style="font-size:15px;color:var(--text2);line-height:1.65;margin-bottom:16px;">${c.detail}</p>
+        <div style="display:flex;gap:16px;font-size:13px;color:var(--text2);flex-wrap:wrap;margin-bottom:20px;">
+          <span>📚 ${c.lessons} 节课</span><span>⏱ ${c.weeks}</span>
+          <span>👥 ${c.students.toLocaleString()} 人</span>
+          <span>⭐ ${c.rating} 分</span><span>🎯 难度：${c.level}</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm">立即开始学习</button>
+          <button class="btn btn-secondary btn-sm" onclick="shareItem('课程','${c.title}')"><i class="ti ti-share"></i> 分享课程</button>
+        </div>
+      </div>
+      <button onclick="document.getElementById('course-panel').style.display='none'" style="background:var(--surface2);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2);flex-shrink:0;"><i class="ti ti-x"></i></button>
+    </div>
+  </div>`;
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function animateProgressBars(){
+  setTimeout(()=>{
+    document.querySelectorAll('.prog-fill[data-pct]').forEach(el=>{
+      el.style.width=el.dataset.pct+'%';
+    });
+  },100);
+}
+
+// ── MATERIALS ─────────────────────────────────────────────
+function matCard(m){
+  return`<div class="res" onclick="">
+    <div class="res-ico" style="background:${m.bg};"><i class="ti ${m.icon}" style="color:${m.ic}"></i></div>
+    <div style="flex:1;min-width:0;">
+      <div class="res-ttl">${m.title}</div>
+      <div class="res-dsc">${m.desc}</div>
+      <div class="res-tags">${m.tags.map(t=>`<span class="res-tag">${t}</span>`).join('')}<span class="res-tag"><i class="ti ti-clock" style="vertical-align:-1px"></i> ${m.time}</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
+      <button class="btn btn-secondary btn-xs" style="white-space:nowrap;"><i class="ti ti-download"></i> 获取</button>
+      <button class="btn btn-secondary btn-xs" onclick="event.stopPropagation();shareItem('资料','${m.title}')"><i class="ti ti-share"></i></button>
+    </div>
+  </div>`;
+}
+
+let matSearch='';
+function filterMaterials(q){matSearch=q;renderMaterials();}
+function filterMat(type,btn){
+  curMatType=type;
+  document.querySelectorAll('#mat-pills .pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  renderMaterials();
+}
+function renderMaterials(){
+  let list=curMatType==='all'?MATERIALS:MATERIALS.filter(m=>m.type===curMatType);
+  if(matSearch) list=list.filter(m=>m.title.toLowerCase().includes(matSearch.toLowerCase())||m.desc.toLowerCase().includes(matSearch.toLowerCase())||m.tags.some(t=>t.toLowerCase().includes(matSearch.toLowerCase())));
+  document.getElementById('mat-list').innerHTML=list.length?list.map(matCard).join(''):'<p style="color:var(--text2);padding:20px 0;">没有找到相关资料</p>';
+}
+
+// ── COMMUNITY ─────────────────────────────────────────────
+function setTag(t){postTag=t;}
+function submitPost(){
+  const input=document.getElementById('post-input');
+  const text=input.value.trim();
+  if(!text) return;
+  POSTS.unshift({id:Date.now(),name:'我',city:'',av:'我',bg:'#dbeafe',tc:'#1d4ed8',cat:postTag,text,time:'刚刚',likes:0,comments:0,liked:false});
+  renderFeed();
+  input.value='';
+}
+function toggleLike(id){
+  const p=POSTS.find(x=>x.id===id);
+  if(!p) return;
+  p.liked=!p.liked;p.likes+=p.liked?1:-1;
+  renderFeed();
+}
+function filterFeed(cat,btn){
+  curFeedCat=cat;
+  document.querySelectorAll('#feed-pills .pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  renderFeed();
+}
+function renderFeed(){
+  const list=curFeedCat==='all'?POSTS:POSTS.filter(p=>p.cat===curFeedCat);
+  document.getElementById('feed').innerHTML=list.length?list.map(p=>`
+    <div class="post">
+      <div class="post-hdr">
+        <div class="av" style="background:${p.bg};color:${p.tc};">${p.av}</div>
+        <div>
+          <div class="post-name">${p.name}${p.city?` <span style="font-weight:400;color:var(--text2);">· ${p.city}</span>`:''}</div>
+          <div class="post-meta">${p.time} · <span class="badge badge-blue" style="font-size:11px;padding:2px 7px;">${p.cat}</span></div>
+        </div>
+      </div>
+      <div class="post-body">${p.text}</div>
+      <div class="post-acts">
+        <button class="pa ${p.liked?'liked':''}" onclick="toggleLike(${p.id})"><i class="ti ti-heart"></i> ${p.likes}</button>
+        <button class="pa"><i class="ti ti-message-circle"></i> ${p.comments} 回复</button>
+        <button class="pa" onclick="shareItem('帖子','')"><i class="ti ti-share"></i> 分享</button>
+      </div>
+    </div>`).join(''):'<p style="color:var(--text2);padding:20px 0;">暂无内容</p>';
+}
+function initCommunity(){
+  renderFeed();
+  document.getElementById('leaderboard').innerHTML=LEADERBOARD.map((l,i)=>{
+    const rankCls=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+    return`<div class="lb-row" ${l.me?'style="background:var(--surface2);border-radius:8px;padding:10px 8px;margin:0 -8px;"':''}>
+      <span class="lb-rank ${rankCls}">${i+1}</span>
+      <div class="av av-sm" style="background:${l.bg};color:${l.tc};">${l.av}</div>
+      <div style="font-size:13px;font-weight:${l.me?600:400};">${l.name} ${l.me?'<span style="color:var(--accent);font-size:11px;">（我）</span>':''}</div>
+      <div style="font-size:11px;color:var(--orange);margin-left:4px;"><i class="ti ti-flame" style="vertical-align:-1px"></i>${l.streak}</div>
+      <span class="lb-pts">${l.pts.toLocaleString()}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('hot-topics').innerHTML=
+    ['#ChatGPT','#AI工具','#亲子项目','#隐私安全','#Midjourney','#写作辅导','#零基础','#打卡挑战'].map(t=>
+      `<span class="badge badge-blue" style="cursor:pointer;margin-bottom:2px;">${t}</span>`
+    ).join('');
+  document.getElementById('comm-streak').textContent=streak;
+}
+
+// ── CALENDAR ─────────────────────────────────────────────
+function changeMonth(d){
+  calM+=d;
+  if(calM>12){calM=1;calY++;}
+  if(calM<1){calM=12;calY--;}
+  renderCalendar();
+}
+function renderCalendar(){
+  document.getElementById('cal-title').textContent=`${calY}年 ${calM}月`;
+  const first=new Date(calY,calM-1,1).getDay();
+  const days=new Date(calY,calM,0).getDate();
+  const prev=new Date(calY,calM-1,0).getDate();
+  const today=new Date();
+  const mevents=EVENTS.filter(e=>e.y===calY&&e.m===calM);
+  let cells='';
+  for(let i=first-1;i>=0;i--){
+    cells+=`<div class="cal-cell dim"><div class="cal-d">${prev-i}</div></div>`;
+  }
+  for(let d=1;d<=days;d++){
+    const isToday=today.getFullYear()===calY&&today.getMonth()===calM-1&&today.getDate()===d;
+    const evs=mevents.filter(e=>e.d===d);
+    cells+=`<div class="cal-cell${isToday?' today':''}">
+      <div class="cal-d">${d}</div>
+      ${evs.map(e=>`<div class="cal-ev" style="background:${e.bg};color:${e.tc};">${e.title}</div>`).join('')}
+    </div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=cells;
+  const upcoming=EVENTS.filter(e=>e.y>calY||(e.y===calY&&e.m>=calM));
+  document.getElementById('event-list').innerHTML=upcoming.map(e=>`
+    <div class="card hover-lift" style="padding:14px;cursor:pointer;">
+      <div style="display:flex;align-items:flex-start;gap:12px;">
+        <div style="text-align:center;background:${e.bg};border-radius:8px;padding:8px 10px;min-width:48px;flex-shrink:0;">
+          <div style="font-size:10px;font-weight:600;color:${e.tc};">${e.m}月</div>
+          <div style="font-size:20px;font-weight:700;color:${e.tc};line-height:1;">${e.d}</div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:500;margin-bottom:4px;">${e.title}</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            <span><i class="ti ti-clock" style="vertical-align:-1px"></i> ${e.time}</span>
+            ${e.free?'<span class="badge badge-green" style="font-size:10px;padding:1px 6px;">免费</span>':'<span class="badge badge-orange" style="font-size:10px;padding:1px 6px;">付费</span>'}
+            ${e.n?`<span>${e.n}人已报名</span>`:''}
+          </div>
+          <button class="btn btn-primary btn-xs" style="font-size:12px;">立即报名</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ── SHARING ───────────────────────────────────────────────
+function shareItem(type,name){
+  const msg=`我在 AIKe 发现了一个很棒的${type}${name?'「'+name+'」':''}，推荐给每个有孩子的家长！\nhttps://aike.family`;
+  if(navigator.share){navigator.share({title:'AIKe — AI Literacy for Every Family',text:msg,url:'https://aike.family'});}
+  else{copyToClipboard(msg);}
+}
+function shareWeChat(){shareItem('网站','AIKe 家长AI学习社区');}
+function shareTwitter(){
+  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent('Just discovered AIKe — an AI literacy platform built for parents. If you want to understand AI and pass that curiosity on to your kids, this is it. 🤖👨‍👩‍👧 https://aike.family'),'_blank');
+}
+function copyLink(){copyToClipboard('https://aike.family');}
+function copyToClipboard(text){
+  navigator.clipboard.writeText(text).then(()=>{
+    const toast=document.createElement('div');
+    toast.textContent='链接已复制 ✓';
+    Object.assign(toast.style,{position:'fixed',bottom:'32px',left:'50%',transform:'translateX(-50%)',background:var_text(),color:'var(--bg)',padding:'12px 24px',borderRadius:'980px',fontSize:'14px',fontWeight:'500',zIndex:'9999',transition:'opacity .3s'});
+    document.body.appendChild(toast);
+    setTimeout(()=>{toast.style.opacity='0';setTimeout(()=>toast.remove(),300);},2000);
+  });
+}
+function var_text(){return getComputedStyle(document.documentElement).getPropertyValue('--text').trim()||'#1d1d1f';}
+function joinWaitlist(){
+  const e=document.getElementById('hero-email').value.trim();
+  if(!e||!e.includes('@')) return;
+  copyToClipboard('已加入候补名单！我们会通过邮件联系你。');
+}
+function playDemo(){alert('课程预览视频即将上线！');}
+
+// ── INIT ──────────────────────────────────────────────────
+function init(){
+  initTicker();
+  filterCourses('all',document.querySelector('#course-pills .pill'));
+  renderMaterials();
+  initCommunity();
+  renderCalendar();
+  initReveal();
+  // animate hero counter after a tick
+  setTimeout(()=>{
+    const el=document.getElementById('counter-families');
+    if(el) animateCounter(el,10247);
+  },400);
+  document.getElementById('home-streak').textContent=streak;
+  document.getElementById('streak-count').textContent=streak;
+}
+
+window.addEventListener('DOMContentLoaded',init);
+navigate(location.hash.replace('#','')||'home');
+</script>
+</body>
+</html>
